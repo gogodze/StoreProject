@@ -38,20 +38,37 @@ namespace Infrastructure.Persistence.Migrations
                         .IsRequired()
                         .HasMaxLength(15)
                         .HasColumnType("TEXT")
-                        .HasAnnotation("Klean.EntityFrameworkCore.DataProtection.IsEncrypted", true);
+                        .HasAnnotation("Klean.EntityFrameworkCore.DataProtection.IsEncrypted", true)
+                        .HasAnnotation("Klean.EntityFrameworkCore.DataProtection.IsQueryable", true)
+                        .HasAnnotation("Klean.EntityFrameworkCore.DataProtection.IsUniqueIndex", true);
+
+                    b.Property<string>("FullNameShadowHash")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("HashedPassword")
                         .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("TEXT")
-                        .HasAnnotation("Klean.EntityFrameworkCore.DataProtection.IsEncrypted", true);
+                        .HasAnnotation("Klean.EntityFrameworkCore.DataProtection.IsEncrypted", true)
+                        .HasAnnotation("Klean.EntityFrameworkCore.DataProtection.IsQueryable", true)
+                        .HasAnnotation("Klean.EntityFrameworkCore.DataProtection.IsUniqueIndex", true);
+
+                    b.Property<string>("HashedPasswordShadowHash")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
 
                     b.Property<byte[]>("ProfilePicture")
                         .HasColumnType("BLOB");
 
                     b.Property<string>("RefreshToken")
                         .HasColumnType("TEXT")
-                        .HasAnnotation("Klean.EntityFrameworkCore.DataProtection.IsEncrypted", true);
+                        .HasAnnotation("Klean.EntityFrameworkCore.DataProtection.IsEncrypted", true)
+                        .HasAnnotation("Klean.EntityFrameworkCore.DataProtection.IsQueryable", true)
+                        .HasAnnotation("Klean.EntityFrameworkCore.DataProtection.IsUniqueIndex", true);
+
+                    b.Property<string>("RefreshTokenShadowHash")
+                        .HasColumnType("TEXT");
 
                     b.Property<DateTime>("RegisterDate")
                         .HasColumnType("TEXT");
@@ -152,30 +169,59 @@ namespace Infrastructure.Persistence.Migrations
                                 .IsRequired()
                                 .HasMaxLength(100)
                                 .HasColumnType("TEXT")
-                                .HasAnnotation("Klean.EntityFrameworkCore.DataProtection.IsEncrypted", true);
+                                .HasAnnotation("Klean.EntityFrameworkCore.DataProtection.IsEncrypted", true)
+                                .HasAnnotation("Klean.EntityFrameworkCore.DataProtection.IsQueryable", true)
+                                .HasAnnotation("Klean.EntityFrameworkCore.DataProtection.IsUniqueIndex", true);
+
+                            b1.Property<string>("AddressLine1ShadowHash")
+                                .IsRequired()
+                                .HasColumnType("TEXT");
 
                             b1.Property<string>("AddressLine2")
                                 .HasMaxLength(100)
                                 .HasColumnType("TEXT")
-                                .HasAnnotation("Klean.EntityFrameworkCore.DataProtection.IsEncrypted", true);
+                                .HasAnnotation("Klean.EntityFrameworkCore.DataProtection.IsEncrypted", true)
+                                .HasAnnotation("Klean.EntityFrameworkCore.DataProtection.IsQueryable", true)
+                                .HasAnnotation("Klean.EntityFrameworkCore.DataProtection.IsUniqueIndex", true);
+
+                            b1.Property<string>("AddressLine2ShadowHash")
+                                .HasColumnType("TEXT");
 
                             b1.Property<string>("City")
                                 .IsRequired()
                                 .HasMaxLength(15)
                                 .HasColumnType("TEXT")
-                                .HasAnnotation("Klean.EntityFrameworkCore.DataProtection.IsEncrypted", true);
+                                .HasAnnotation("Klean.EntityFrameworkCore.DataProtection.IsEncrypted", true)
+                                .HasAnnotation("Klean.EntityFrameworkCore.DataProtection.IsQueryable", true)
+                                .HasAnnotation("Klean.EntityFrameworkCore.DataProtection.IsUniqueIndex", true);
+
+                            b1.Property<string>("CityShadowHash")
+                                .IsRequired()
+                                .HasColumnType("TEXT");
 
                             b1.Property<string>("Country")
                                 .IsRequired()
                                 .HasMaxLength(10)
                                 .HasColumnType("TEXT")
-                                .HasAnnotation("Klean.EntityFrameworkCore.DataProtection.IsEncrypted", true);
+                                .HasAnnotation("Klean.EntityFrameworkCore.DataProtection.IsEncrypted", true)
+                                .HasAnnotation("Klean.EntityFrameworkCore.DataProtection.IsQueryable", true)
+                                .HasAnnotation("Klean.EntityFrameworkCore.DataProtection.IsUniqueIndex", true);
+
+                            b1.Property<string>("CountryShadowHash")
+                                .IsRequired()
+                                .HasColumnType("TEXT");
 
                             b1.Property<string>("State")
                                 .IsRequired()
                                 .HasMaxLength(10)
                                 .HasColumnType("TEXT")
-                                .HasAnnotation("Klean.EntityFrameworkCore.DataProtection.IsEncrypted", true);
+                                .HasAnnotation("Klean.EntityFrameworkCore.DataProtection.IsEncrypted", true)
+                                .HasAnnotation("Klean.EntityFrameworkCore.DataProtection.IsQueryable", true)
+                                .HasAnnotation("Klean.EntityFrameworkCore.DataProtection.IsUniqueIndex", true);
+
+                            b1.Property<string>("StateShadowHash")
+                                .IsRequired()
+                                .HasColumnType("TEXT");
 
                             b1.Property<string>("ZipCode")
                                 .IsRequired()
