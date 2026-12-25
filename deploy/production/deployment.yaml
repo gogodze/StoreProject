@@ -24,8 +24,18 @@ spec:
     spec:
       automountServiceAccountToken: false
 
-      nodeSelector:
-        role: worker
+      # Prefer the worker in normal operation, but allow the control plane
+      # when eebox is cordoned or otherwise unschedulable.
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              preference:
+                matchExpressions:
+                  - key: role
+                    operator: In
+                    values:
+                      - worker
 
       securityContext:
         seccompProfile:
