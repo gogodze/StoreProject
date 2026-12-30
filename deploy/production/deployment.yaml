@@ -46,7 +46,7 @@ spec:
 
       containers:
         - name: storeproject
-          image: gogodze/store-staging@sha256:2b2af4f64fd244634e04298aad18b84ee04b175d716002f2c748e2065a2118ab
+          image: gogodze/store-staging@sha256:e172c37c0958200f7a767c9a70ca94dd67a1ea44d15e5179fe382ad962648101
           imagePullPolicy: IfNotPresent
 
           ports:
